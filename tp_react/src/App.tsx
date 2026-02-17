@@ -1,11 +1,19 @@
-import { useState } from "react";
-import {BrowserRouter, Router, Route, Link, Routes} from 'react-router-dom';
+import { useState, useEffect } from "react";
+import {BrowserRouter, Route, Link, Routes} from 'react-router-dom';
 import { myBooks } from "./components/listBook";
 import {BookCard} from "./components/BookCard";
 const Home = () => <h2>Home</h2>;
-const Counter = () => {
-  const [count, setCount] = useState(0);
 
+const Counter = () => {
+  const [count, setCount] = useState(() => {
+    const saved = localStorage.getItem("count");
+    return saved ? Number(saved) : 0;
+  });
+
+  useEffect(() => {
+    localStorage.setItem("count", count.toString());
+  }, [count]);
+  
   const increment = () => {
     setCount(count + 1);
   }
